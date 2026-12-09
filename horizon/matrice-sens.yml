@@ -1,0 +1,240 @@
+# Matrice des sens de H-001@v0 · parent_hash: 0476db2fb27f89890483da6524b7a4593e8d9454d1f24eaf96a48f4ef176fe5e
+# Ordre des lectures mélangé par script. Champ « choix » vide : il est à toi.
+termes:
+  - terme: "Transformer"
+    position: 0
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Conversion entièrement automatique du PDF en audio, sans intervention humaine en cours de route"   # opus
+      - "Processus outillé où la personne peut intervenir et corriger à certaines étapes (texte extrait, découpage, retraits)"   # opus
+    incompatibilites:
+      - "Une conversion entièrement automatique ne peut pas comporter en même temps des étapes de correction manuelle par la personne."
+    choix: ""
+  - terme: "livre PDF"
+    position: 15
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "PDF contenant une couche de texte exploitable directement"   # opus
+      - "Les deux cas doivent être pris en charge"   # opus
+      - "PDF composé d'images de pages scannées, qui demande une reconnaissance de caractères (OCR)"   # opus
+    incompatibilites:
+      - "Ne traiter que des PDF à texte exploitable exclut de prendre en charge les PDF scannés."
+    choix: ""
+  - terme: "livre PDF libre de droits"
+    position: 15
+    trouve_par: [sonnet]   # une seule séance
+    lectures:
+      - "livre sous licence libre (par exemple Creative Commons) autorisant la réutilisation"   # sonnet
+      - "livre dont les droits d'auteur sont expirés (domaine public)"   # sonnet
+      - "livre simplement gratuit à télécharger, sans garantie sur son statut juridique"   # sonnet
+    incompatibilites:
+      - "Domaine public par expiration des droits et licence libre accordée par l'auteur ne sont pas la même situation juridique"
+      - "Livre gratuit sans statut vérifié et livre dont la liberté de réutilisation est établie ne peuvent pas être vrais ensemble"
+    choix: ""
+  - terme: "libre de droits"
+    position: 25
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Œuvre encore protégée mais diffusée sous une licence libre ou ouverte (par exemple Creative Commons) autorisant l'adaptation"   # opus
+      - "Œuvre tombée dans le domaine public"   # opus
+      - "Œuvre « libre de droits » au sens commercial : utilisable après paiement unique ou sans redevance, mais pas forcément modifiable"   # opus
+      - "Statut juridique apprécié selon le droit français, ou selon un autre pays (le domaine public variant selon les pays)"   # opus
+    incompatibilites:
+      - "Une licence interdisant les œuvres dérivées est incompatible avec le fait de produire un livre audio librement."
+      - "Une œuvre du domaine public n'est pas une œuvre sous licence : elle n'est soumise à aucune condition de licence."
+      - "Une œuvre peut être dans le domaine public dans un pays et protégée dans un autre : les deux juridictions ne donnent pas forcément le même statut."
+    choix: ""
+  - terme: "livre audio"
+    position: 44
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "fichier(s) audio de lecture à voix haute, produit(s) par synthèse vocale"   # sonnet
+      - "Un ensemble de fichiers audio courants (par exemple un MP3 par chapitre)"   # opus
+      - "enregistrement audio lu par une voix humaine"   # sonnet
+      - "livre audio accompagné d'un format de distribution précis (fichiers MP3 par chapitre, livre M4B, etc.)"   # sonnet
+      - "Un livre audio destiné à être diffusé ou publié"   # opus
+      - "Un fichier unique au format livre audio avec chapitres intégrés (par exemple M4B)"   # opus
+      - "Un livre audio destiné à un usage personnel uniquement"   # opus
+    incompatibilites:
+      - "Un fichier unique avec chapitres intégrés n'est pas un ensemble de fichiers séparés par chapitre."
+      - "Un usage strictement personnel exclut une diffusion publique."
+      - "Voix de synthèse et voix humaine enregistrée ne peuvent pas être vraies ensemble pour le même rendu"
+    choix: ""
+  - terme: "en français"
+    position: 56
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "la voix de lecture est en français, quelle que soit la langue du texte"   # sonnet
+      - "Le livre source peut être dans une autre langue et doit être traduit en français avant d'être lu"   # opus
+      - "Seule la voix (prononciation, voix de synthèse) est française, quel que soit le texte"   # opus
+      - "le livre source est déjà en français et est lu tel quel"   # sonnet
+      - "le livre source est dans une autre langue et doit être traduit puis lu en français"   # sonnet
+      - "Le livre source est déjà en français et la lecture se fait en français"   # opus
+    incompatibilites:
+      - "Lire le texte tel quel et le traduire avant lecture ne peuvent pas être vrais ensemble"
+      - "Source déjà en français et source à traduire s'excluent"
+      - "Un livre source déjà en français ne demande pas de traduction, alors qu'un livre dans une autre langue en exige une."
+      - "Un texte traduit n'est plus strictement le texte de l'auteur, mais celui d'un traducteur."
+    choix: ""
+  - terme: "lu"
+    position: 69
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Lu par une voix humaine enregistrée"   # opus
+      - "Lu par une voix de synthèse"   # opus
+      - "Lu par une voix de synthèse imitant une voix humaine particulière"   # opus
+    incompatibilites:
+      - "Une lecture par voix de synthèse n'est pas une lecture enregistrée par un humain."
+    choix: ""
+  - terme: "lu en entier"
+    position: 69
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "Chaque mot du texte conservé est lu, sans résumé ni coupe"   # opus
+      - "Le livre est lu du début à la fin, sans chapitre manquant, mais des passages peuvent être omis à l'intérieur"   # opus
+      - "Tout le contenu du PDF est lu, y compris ce qui n'est pas de l'auteur"   # opus
+      - "tout le livre est lu, y compris les éléments non retirés par le filtrage"   # sonnet
+      - "le livre est lu d'une seule traite, dans un seul fichier continu"   # sonnet
+      - "tout le texte de l'auteur est lu, sans résumé ni coupure"   # sonnet
+    incompatibilites:
+      - "Lire chaque mot conservé est incompatible avec l'omission de passages à l'intérieur des chapitres."
+      - "Lire tout le contenu du PDF contredit le fait de ne garder que le texte de l'auteur."
+      - "Tout le livre lu sans exception et suppression des éléments non-auteur s'excluent partiellement"
+      - "Un seul fichier continu et un découpage en fichiers par chapitre ne peuvent pas être vrais ensemble"
+    choix: ""
+  - terme: "découpé en chapitres comme le livre"
+    position: 85
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "un seul fichier avec des marqueurs de chapitres correspondant à ceux du livre"   # sonnet
+      - "Un fichier audio séparé par chapitre"   # opus
+      - "Découpage au seul niveau des chapitres, sans les parties ni sous-sections"   # opus
+      - "Un seul fichier avec des repères de chapitres navigables"   # opus
+      - "Découpage suivant les titres tels qu'ils apparaissent dans les pages, même s'ils diffèrent de la table des matières"   # opus
+      - "Découpage suivant exactement la table des matières, y compris parties et sous-chapitres"   # opus
+      - "découpage selon la table des matières du PDF"   # sonnet
+      - "découpage selon les titres de chapitres détectés dans le corps du texte"   # sonnet
+      - "un fichier audio distinct par chapitre, suivant les chapitres du livre"   # sonnet
+    incompatibilites:
+      - "Découpage d'après la table des matières et d'après les titres détectés peuvent diverger si le PDF est incohérent"
+      - "Reproduire les parties et sous-chapitres est incompatible avec un découpage au seul niveau des chapitres."
+      - "Suivre la table des matières et suivre les titres des pages donne des résultats différents quand ils ne concordent pas."
+      - "Un fichier par chapitre et un fichier unique avec marqueurs ne peuvent pas être vrais ensemble"
+      - "Un fichier par chapitre et un fichier unique à repères ne peuvent pas être tous deux le format de sortie unique."
+    choix: ""
+  - terme: "le livre"
+    position: 112
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Le livre tel qu'il se présente dans ce PDF précis (cette édition)"   # opus
+      - "L'œuvre originale indépendamment de l'édition numérisée"   # opus
+    incompatibilites:
+      - "Si l'édition du PDF découpe les chapitres autrement que l'œuvre originale, on ne peut pas suivre les deux à la fois."
+    choix: ""
+  - terme: "qui ne garde que le texte de l'auteur"
+    position: 122
+    trouve_par: [sonnet]   # une seule séance
+    lectures:
+      - "on retire seulement le bruit de mise en page du PDF, sans toucher au contenu éditorial"   # sonnet
+      - "on garde le corps du texte seulement, en retirant aussi les titres, dédicaces, épigraphes, notes de l'auteur"   # sonnet
+      - "on retire tout ce qui n'est pas du texte écrit par l'auteur : numéros de page, en-têtes, pieds de page, notes de bas de page, table des matières, mentions légales"   # sonnet
+      - "on retire aussi les paratextes d'autres personnes : préface, postface, introduction d'éditeur, notes du traducteur ou de l'éditeur"   # sonnet
+    incompatibilites:
+      - "Garder les titres de chapitres et ne garder que le corps du texte s'excluent"
+      - "Retirer les notes de bas de page et garder les notes de l'auteur ne peuvent pas être vrais ensemble si elles sont de même nature"
+      - "Retirer seulement le bruit de mise en page et retirer aussi les préfaces d'autres personnes s'excluent"
+    choix: ""
+  - terme: "ne garde que le texte de l'auteur"
+    position: 126
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Retire aussi tout le paratexte éditorial : préface, introduction, notes de l'éditeur, quatrième de couverture, mentions légales"   # opus
+      - "Retire seulement les éléments techniques de mise en page : en-têtes, pieds de page, numéros de page, filigranes"   # opus
+      - "Retire aussi les notes de bas de page, même lorsqu'elles sont écrites par l'auteur"   # opus
+      - "Retire les titres, épigraphes et citations d'autres auteurs pour ne garder que le corps du texte"   # opus
+      - "Conserve les titres de chapitres et la dédicace de l'auteur"   # opus
+      - "Conserve les notes de bas de page de l'auteur et ne retire que celles de l'éditeur ou du traducteur"   # opus
+    incompatibilites:
+      - "Conserver les titres de chapitres est incompatible avec le fait de ne garder que le corps du texte."
+      - "Ne garder que le texte de l'auteur contredit une lecture de tout le contenu du PDF."
+      - "Ne retirer que les éléments de mise en page est incompatible avec le retrait de la préface ou des notes de l'éditeur."
+      - "Retirer toutes les notes de bas de page contredit le fait de conserver celles de l'auteur."
+    choix: ""
+  - terme: "texte de l'auteur"
+    position: 142
+    trouve_par: [opus]   # une seule séance
+    lectures:
+      - "Uniquement les mots écrits par l'auteur dans la langue d'origine"   # opus
+      - "Le texte de l'auteur dans une traduction française, considérée comme équivalente"   # opus
+      - "Tout texte signé par l'auteur, y compris sa propre préface, ses notes et sa postface"   # opus
+    incompatibilites:
+      - "Exiger les mots originaux de l'auteur exclut une traduction française."
+      - "Inclure la préface et les notes de l'auteur contredit une lecture limitée au corps du récit."
+    choix: ""
+  - terme: "je vois ce qui a été retiré"
+    position: 162
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "la personne peut consulter les retraits à sa demande, sans présentation automatique"   # sonnet
+      - "Un résumé ou un décompte des catégories retirées (par exemple « 212 numéros de page ») est fourni"   # opus
+      - "un rapport ou une liste des éléments retirés est présenté"   # sonnet
+      - "La personne peut aussi réintégrer ou modifier ce qui a été retiré, et pas seulement le voir"   # opus
+      - "le texte retiré est montré en contexte (par exemple surligné ou en diff) dans le document"   # sonnet
+      - "les éléments retirés sont conservés dans des fichiers séparés consultables"   # sonnet
+      - "Le texte complet est montré avec les passages retirés mis en évidence"   # opus
+      - "Une liste des passages retirés est affichée"   # opus
+    incompatibilites:
+      - "Présentation automatique et consultation uniquement à la demande ne peuvent pas être vrais ensemble"
+      - "Un simple résumé par catégories ne permet pas de voir chaque passage retiré."
+      - "Une consultation en lecture seule est incompatible avec la possibilité de réintégrer des passages."
+    choix: ""
+  - terme: "avant l'écoute"
+    position: 190
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "Avant l'écoute de chaque chapitre, chapitre par chapitre"   # opus
+      - "avant que l'audio ne soit généré"   # sonnet
+      - "Après la génération de l'audio mais avant que la personne ne l'écoute"   # opus
+      - "après la génération de l'audio mais avant que la personne l'écoute"   # sonnet
+      - "avant la première écoute seulement"   # sonnet
+      - "Avant la génération de l'audio, de sorte que la revue puisse encore changer ce qui sera lu"   # opus
+    incompatibilites:
+      - "Une revue avant la génération permet de modifier l'audio, alors qu'une revue après la génération ne change pas l'audio déjà produit sans le régénérer."
+      - "Une revue unique pour tout le livre n'est pas une revue chapitre par chapitre."
+      - "Visible avant la génération et visible seulement après la génération s'excluent"
+    choix: ""
+  - terme: "c'est moi qui juge le résultat"
+    position: 209
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "Aucun critère de réussite n'est fixé à l'avance : le jugement est entièrement subjectif"   # opus
+      - "La personne juge pour signaler des défauts, qui doivent ensuite être corrigés"   # opus
+      - "la personne valide ou rejette elle-même le résultat final, sans contrôle automatique faisant autorité"   # sonnet
+      - "La personne a le dernier mot, mais des vérifications automatiques peuvent l'aider"   # opus
+      - "la personne juge l'audio final après écoute, sans pouvoir modifier les retraits"   # sonnet
+      - "Seule la personne valide le résultat, aucune vérification automatique n'est prévue"   # opus
+      - "aucun jugement automatique n'est produit, ni note de qualité ni validation"   # sonnet
+      - "La personne juge seulement, sans attente de correction de la part de l'outil"   # opus
+      - "la personne juge chaque retrait avant la génération et peut le corriger"   # sonnet
+    incompatibilites:
+      - "Des critères fixés à l'avance contredisent un jugement entièrement subjectif."
+      - "Jugement entièrement humain et score ou validation automatique faisant autorité s'excluent"
+      - "Juger les retraits avant la génération et juger seulement l'audio final après écoute ne sont pas la même étape"
+      - "L'absence totale de vérification automatique contredit l'existence de vérifications automatiques d'appui."
+      - "Un jugement suivi de corrections est incompatible avec un jugement sans attente de correction."
+    choix: ""
+  - terme: "le résultat"
+    position: 228
+    trouve_par: [opus, sonnet]
+    lectures:
+      - "le texte filtré avant lecture"   # sonnet
+      - "Le découpage en chapitres"   # opus
+      - "l'audio final"   # sonnet
+      - "Le fichier audio final"   # opus
+      - "L'ensemble : texte retenu, retraits, découpage et audio"   # opus
+      - "Le texte nettoyé qui sera lu"   # opus
+      - "l'ensemble : texte filtré, liste des retraits et audio"   # sonnet
+    incompatibilites:
+      - "Juger uniquement l'audio exclut de juger le texte nettoyé avant lecture, et inversement."
+      - "Résultat limité à l'audio et résultat incluant le texte filtré et les retraits ne sont pas identiques"
+    choix: ""
