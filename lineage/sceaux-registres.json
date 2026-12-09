@@ -1,0 +1,10 @@
+{
+ "registres/fuites.jsonl": {
+  "octets": 573,
+  "sha256": "2a6b4b61da6aaab1d847858b7f537861eb96f24da1c281906a9b18ddef8d5aa9"
+ },
+ "registres/appels-agent.jsonl": {
+  "octets": 648,
+  "sha256": "906a8670348ec55112cbe4c731d2c77f12171979e60a07b40d2ade8bf9d40298"
+ }
+}

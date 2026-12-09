@@ -1,0 +1,10 @@
+{
+ "id": "P-001@v1",
+ "date": "2026-12-09",
+ "empreintes": {
+  "protocole/axiomes.md": "9a6f3f5f5ad4d2649d693f4eb5cb72be947120179e05238c3b60d17c5cf006f0",
+  "protocole/contrat-type.md": "ddd9283a2236ffa2a3f7f890bdbbad4a67b88d21206461b7befe0e6f26151b56",
+  "protocole/grille-type.md": "d9febb90a5699bf85161f74aec6e876a7a94c55b3fece6b194ac2967de35efdd",
+  "docs/protocole.md": "95c44a0418601b9d111f08eab58b4f21070bdf716f5d11af8ccbfa468e2a72e6"
+ }
+}

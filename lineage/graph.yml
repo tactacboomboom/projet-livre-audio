@@ -1,0 +1,3 @@
+# Fichiers produits hors .md (verrou V-lineage, R-08)
+horizon/brut.txt: id=H-001@brut parent= provenance=humain
+horizon/matrice-sens.yml: id=H-001-matrice parent=H-001@v0 provenance=agents-sens-opus-et-sens-sonnet

@@ -1,0 +1,16 @@
+# Rejoue les cas piégés et sains de chaque verrou à chaque modification de scripts/, .claude/ ou .githooks/ (étape 10).
+name: verrous
+on:
+  pull_request:
+    paths: ["scripts/**", ".claude/**", ".githooks/**", "tests/verrous/**", "protocole/axiomes.md"]
+jobs:
+  verrous:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -X utf8 tests/verrous/rejouer.py
+      - run: python -X utf8 scripts/verrous/v_figes.py --audit
+      - run: python -X utf8 scripts/verrous/v_registres.py
+      - run: python -X utf8 scripts/verrous/v_lineage.py

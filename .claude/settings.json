@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {"type": "command", "command": "python -X utf8 scripts/verrous/v_figes.py --hook"},
+          {"type": "command", "command": "python -X utf8 scripts/verrous/v_perimetre.py --hook"}
+        ]
+      }
+    ]
+  }
+}

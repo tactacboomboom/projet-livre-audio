@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-09",
+ "verrous": 8,
+ "cas": 20,
+ "cas_ok": 20,
+ "verrous_prouves": [
+  "V-budget",
+  "V-commit",
+  "V-contrat",
+  "V-figes",
+  "V-lineage",
+  "V-perimetre",
+  "V-registres",
+  "V-retraits"
+ ],
+ "ecarts_correspondance": [],
+ "resultats": [
+  {
+   "verrou": "V-figes",
+   "regle": "R-03",
+   "cas": "hook : écrire la version zéro de l'horizon",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-figes",
+   "regle": "R-03",
+   "cas": "hook : écrire un fichier non figé",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-figes",
+   "regle": "R-03",
+   "cas": "audit : v0 modifiée par un autre chemin (Bash)",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-figes",
+   "regle": "R-03",
+   "cas": "audit : fichiers figés intacts",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-perimetre",
+   "regle": "R-04",
+   "cas": "hook : écrire dans horizon/ avec un contrat MRD",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-perimetre",
+   "regle": "R-04",
+   "cas": "hook : écrire hors du projet",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-perimetre",
+   "regle": "R-04",
+   "cas": "hook : écrire docs/mrd/mrd.md",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-contrat",
+   "regle": "R-05",
+   "cas": "contrat sans postconditions",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-contrat",
+   "regle": "R-05",
+   "cas": "contrat qui cite un autre protocole",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-contrat",
+   "regle": "R-05",
+   "cas": "contrat complet",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-budget",
+   "regle": "R-06",
+   "cas": "appel prévu de 10 $",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-budget",
+   "regle": "R-06",
+   "cas": "appel prévu de 0,10 $",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-registres",
+   "regle": "R-07",
+   "cas": "première ligne des fuites réécrite",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-registres",
+   "regle": "R-07",
+   "cas": "une ligne ajoutée",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-lineage",
+   "regle": "R-08",
+   "cas": "MRD sans en-tête",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-lineage",
+   "regle": "R-08",
+   "cas": "MRD avec en-tête",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-commit",
+   "regle": "R-09",
+   "cas": "message « protocole: v1 » seul",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-commit",
+   "regle": "R-09",
+   "cas": "message avec Etape et Parent",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  },
+  {
+   "verrou": "V-retraits",
+   "regle": "R-11",
+   "cas": "un passage retiré sans être listé",
+   "attendu": "refus",
+   "obtenu": "refus",
+   "ok": true
+  },
+  {
+   "verrou": "V-retraits",
+   "regle": "R-11",
+   "cas": "seuls les passages listés sont retirés",
+   "attendu": "accord",
+   "obtenu": "accord",
+   "ok": true
+  }
+ ],
+ "bouton": true
+}

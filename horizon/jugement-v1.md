@@ -1,3 +1,10 @@
+---
+id: H-001-jugement
+parent: H-001@v1
+parent_hash: 6b6fa0ab60ba00baef8abd5b7fa8e7af148cf70ae5b8a70e2b5685e6f372274f
+date: 2026-12-09
+provenance: agents juge-opus et juge-sonnet (séance AJ) ; en-tête ajouté en AK
+---
 # Jugement de H-001@v1 (étape 7, 2026-12-09)
 Résidu du tour précédent (étape 5) : 0.
 

@@ -3,6 +3,7 @@ id: H-001-decisions
 parent: H-001@v0
 parent_hash: 0476db2fb27f89890483da6524b7a4593e8d9454d1f24eaf96a48f4ef176fe5e
 date: 2026-12-09
+provenance: 3 choix de l'utilisateur, 14 de Claude (séance AJ) ; en-tête complété en AK
 ---
 # Décisions de sens (étape 5)
 

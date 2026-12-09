@@ -3,3 +3,5 @@
 {"agent": "clair-opus", "modele": "opus", "cout_usd": 0.0886178, "date": "2026-12-09"}
 {"agent": "juge-opus", "modele": "opus", "cout_usd": 0.1318778, "date": "2026-12-09"}
 {"agent": "juge-sonnet", "modele": "sonnet", "cout_usd": 0.0513669, "date": "2026-12-09"}
+{"agent": "contra-opus", "modele": "opus", "cout_usd": 0.057749800000000004, "date": "2026-12-09"}
+{"agent": "contra-sonnet", "modele": "sonnet", "cout_usd": 0.0245429, "date": "2026-12-09"}
