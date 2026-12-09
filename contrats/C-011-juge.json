@@ -1,0 +1,20 @@
+{
+ "id": "C-011-juge",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "ticket": "SaaS v1, étape 11 (contrôle : la question suggère-t-elle une réponse ?)",
+ "but": "Dire, question par question, si elle souffle une réponse ou en contient plusieurs.",
+ "preconditions": "questions INT-1 à INT-4 fournies seules, sans réponses ni auteur",
+ "postconditions": "un verdict par question ; chaque « oui » a une citation trouvée mot pour mot dans la question",
+ "format": "JSON {\"verdicts\": [{id, suggere, citation_suggere, plusieurs, citation_plusieurs}]}",
+ "fichiers_lecture": [
+  "docs/interview.md"
+ ],
+ "fichiers_ecriture": [
+  "docs/interview.md"
+ ],
+ "limites": "ne propose aucune correction ; ne voit ni les réponses ni l'horizon",
+ "sortie": "docs/interview.md (section Contrôles, assemblée par le script)",
+ "budget_usd": 0.1
+}

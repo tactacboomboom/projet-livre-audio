@@ -1,0 +1,23 @@
+{
+ "id": "C-012-mrd",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "ticket": "SaaS v1, étape 12 (MRD (Market Requirements Document))",
+ "but": "Dis pour qui est le projet, pour quel problème et pour quelle valeur. Sections : pour_qui, probleme, valeur, limites.",
+ "preconditions": "docs/interview.md présent, empreinte f6c2799aa4c20b4dde47a7263068bd30051740ee26e7398cac44fc941cf35608",
+ "postconditions": "chaque élément a un parent existant et une citation retrouvée mot pour mot dans le parent ; success_metrics identique au caractère près à la métrique de l'horizon ; couverture du parent complète",
+ "format": "JSON {elements, rejets, hors_v1, epsilon_metier, success_metrics}",
+ "fichiers_lecture": [
+  "docs/interview.md",
+  "horizon/2026-12-09-v1.md",
+  "horizon/contrat-horizon.md",
+  "(hors projet) references/doc-template-MRD.md et ses tool-templates"
+ ],
+ "fichiers_ecriture": [
+  "docs/mrd/MRD.md"
+ ],
+ "limites": "n'invente aucun besoin ; ne tranche aucune question sur le système ; ne lit que son parent",
+ "sortie": "docs/mrd/MRD.md",
+ "budget_usd": 0.4
+}

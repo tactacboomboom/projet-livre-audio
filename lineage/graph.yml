@@ -1,3 +1,15 @@
 # Fichiers produits hors .md (verrou V-lineage, R-08)
 horizon/brut.txt: id=H-001@brut parent= provenance=humain
 horizon/matrice-sens.yml: id=H-001-matrice parent=H-001@v0 provenance=agents-sens-opus-et-sens-sonnet
+contrats/C-011-questions.json: id=C-011-questions parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-011-restitution.json: id=C-011-restitution parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-011-juge.json: id=C-011-juge parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-012-mrd.json: id=C-012-mrd parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-013-brd.json: id=C-013-brd parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-014-prd.json: id=C-014-prd parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-015-srd.json: id=C-015-srd parent=P-002@v1 provenance=claude-seance-AL
+lineage/justifications.txt: id=L-justifs parent=INT-H-001 provenance=claude-seance-AL-mandat
+contrats/C-017-audit-opus.json: id=C-017-audit-opus parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-017-audit-sonnet.json: id=C-017-audit-sonnet parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-017-audit-opus-2.json: id=C-017-audit-opus-2 parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-017-audit-sonnet-2.json: id=C-017-audit-sonnet-2 parent=P-002@v1 provenance=claude-seance-AL

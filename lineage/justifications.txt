@@ -1,0 +1,3 @@
+INT-H-001/INT-4: retirée par l utilisateur, remplacée par INT-5 (« on peut supprimer la dernière question par cette réponse »)
+INT-H-001/CT-19: consigne de mise à jour de la restitution, pas une contrainte du projet
+P-001/S-2: section « Volatilité » du PRD ; le gabarit SRD (references/doc-template-SRD.md) n a aucune section qui la reprend

@@ -1,0 +1,20 @@
+{
+ "id": "C-011-restitution",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "ticket": "SaaS v1, étape 11 (interview de l'horizon)",
+ "but": "Restituer l'interview en contraintes fermées, chacune avec la réponse et les mots exacts qui la portent.",
+ "preconditions": "horizon/2026-12-09-v1.md présent ; réponses INT-n brutes fournies",
+ "postconditions": "chaque contrainte cite un INT-n existant et des mots trouvés tels quels dans la réponse ; aucun besoin ajouté",
+ "format": "JSON {\"contraintes\": [{id, texte, source, mots, tension}]}",
+ "fichiers_lecture": [
+  "horizon/2026-12-09-v1.md"
+ ],
+ "fichiers_ecriture": [
+  "docs/interview.md"
+ ],
+ "limites": "ne tranche rien ; ne reformule pas les mots cités ; ne propose aucune solution",
+ "sortie": "docs/interview.md (section des contraintes, assemblée par le script)",
+ "budget_usd": 0.15
+}

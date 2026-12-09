@@ -1,0 +1,25 @@
+{
+ "id": "C-017-audit-opus-2",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "ticket": "SaaS v1, étape 17 (audit aveugle de la chaîne)",
+ "but": "Chercher les liens faux, les réserves perdues et les digressions de la chaîne horizon → SRD.",
+ "preconditions": "les 6 documents de la chaîne fournis ; aucune liste d'erreurs plantées dans l'entrée",
+ "postconditions": "une réponse oui/non par question et par lien, chacune avec une citation retrouvée mot pour mot ; déclaration de contamination remplie",
+ "format": "JSON {liens, alertes, contamination}",
+ "fichiers_lecture": [
+  "horizon/2026-12-09-v1.md",
+  "docs/interview.md",
+  "docs/mrd/MRD.md",
+  "docs/brd/BRD.md",
+  "docs/prd/PRD.md",
+  "docs/srd/SRD.md"
+ ],
+ "fichiers_ecriture": [
+  "registres/audit-chaine.md"
+ ],
+ "limites": "ne propose aucune correction ; ne crée aucune exigence ; ne note pas",
+ "sortie": "registres/audit-chaine.md (assemblé par le script)",
+ "budget_usd": 0.6
+}
