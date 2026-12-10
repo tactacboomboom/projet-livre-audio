@@ -139,6 +139,33 @@ def assembler(r, t):
         "protocole": protocole,
         "grille": [f"Critère : {c} (oui/non)" for c in criteres] + [g[3:] for g in grille_type],
     }
+    ca = [f"{t}/CA-{i}" for i in range(1, len(criteres) + 1)]
+    s = {
+        "id": f"{t}-testeur",
+        "ticket": t,
+        "but": f"Écrire, avant le code, un test par critère du ticket {t} dans tests/{t}/, qui échoue tant que {' et '.join(perimetre)} ne font pas ce que dit le critère, et la table contrats/{t}/controles.md (critère, test ou point humain, type de contrôle).",
+        "role": eq["script"],
+        "extraits": p["extraits"],
+        "preconditions": [f"Les fichiers {', '.join(perimetre)} n'existent pas encore, ou ne font pas encore ce que disent les critères."],
+        "postconditions": [f"Critère {i + 1} ({ca[i]}) : {c}" for i, c in enumerate(criteres)] + [
+            f"Chaque critère a au moins une méthode de test nommée test_ca<numéro>_<mot>, dont la docstring commence par son identifiant ({ca[0]} à {ca[-1]}).",
+            f"Chaque test échoue aujourd'hui parce que {' et '.join(perimetre)} manquent ou ne font pas ce que dit le critère.",
+            f"contrats/{t}/controles.md a un en-tête (id, parent: {t}, parent_hash, provenance) et un tableau | CA | critère | contrôle | type |, une ligne par critère ; type = script, juge ou humain."],
+        "invariants": invariants,
+        "format": f"Python 3, module unittest de la bibliothèque standard, fichiers tests/{t}/test_*.py qui importent outil.erreurs et outil.licence ; controles.md en Markdown.",
+        "outils": ["Read", "Write", "Edit"],
+        "fichiers_lecture": perimetre,
+        "fichiers_ecriture": [f"tests/{t}/test_*.py", f"contrats/{t}/controles.md"],
+        "limites": [f"Tu n'écris ni {' ni '.join(perimetre)} ni aucun autre fichier hors du périmètre d'écriture.",
+                    "Tu n'ajoutes aucun critère : un test vérifie un critère du ticket, rien d'autre.",
+                    "Un test qui réussit sans code est un défaut."],
+        "sortie": [f"tests/{t}/", f"contrats/{t}/controles.md"],
+        "budget_usd": budget,
+        "protocole": protocole,
+        "grille": [f"{x} a-t-il un test ou un point humain ? (oui/non)" for x in ca] + [
+            "Chaque test échoue-t-il pour la bonne raison (code absent ou faux), et pas à cause du test lui-même ? (oui/non)",
+            "Chaque test vérifie-t-il son critère, et rien d'autre ? (oui/non)"],
+    }
     sources = {
         "id": "scripts/contrat.py", "ticket": f"tickets/{t}.md", "role": f"contrats/{t}/equipe.yml",
         "extraits": "docs/srd/SRD.md", "preconditions": f"etat.json ; tickets/{t}.md § Périmètre",
@@ -157,10 +184,15 @@ def assembler(r, t):
               limites="protocole/grille-type.md ; contrats/{t}/equipe.yml".format(t=t), outils="protocole/grille-type.md (lecture seule)",
               grille=f"tickets/{t}.md § Critères ; protocole/grille-type.md", format="protocole/grille-type.md ; backlog/DoD.md (DD-5)",
               but="protocole/grille-type.md", preconditions=f"tickets/{t}.md § Périmètre")
-    for c, s in ((p, sources), (j, sj)):
-        c["sources"] = s
+    ss = dict(sources, role=f"contrats/{t}/equipe.yml (type script)", but=f"tickets/{t}.md (Périmètre) ; plan du SaaS v1, étape 36",
+              preconditions=f"tickets/{t}.md § Périmètre", postconditions=f"tickets/{t}.md § Critères ; plan du SaaS v1, étape 36 (sortie, linéage)",
+              format="docs/srd/SRD.md (S-12) ; plan du SaaS v1, étape 36", fichiers_ecriture="plan du SaaS v1, étape 36 (sortie)",
+              sortie="plan du SaaS v1, étape 36 (sortie)", limites="protocole/axiomes.md (R-10) ; plan du SaaS v1, étape 36 (fuite : test creux)",
+              grille=f"tickets/{t}.md § Critères ; plan du SaaS v1, étape 36 (bouton)")
+    for c, x in ((p, sources), (j, sj), (s, ss)):
+        c["sources"] = x
         c["empreintes"] = emp
-    return {"producteur": p, "juge": j}
+    return {"producteur": p, "juge": j, "testeur": s}
 
 
 def rendre(c, t):
@@ -184,7 +216,7 @@ def ecrire(r, t):
 
 
 def ids_permis(c):
-    return {c["ticket"], c["id"], "P-001"} | {x.split()[0] for x in c["extraits"] + c["invariants"]}
+    return {c["ticket"], c["id"], "P-001"} | set(re.findall(r"CA-\d+", " ".join(c["postconditions"]))) | {x.split()[0] for x in c["extraits"] + c["invariants"]}
 
 
 def controler(r, t):
@@ -195,7 +227,7 @@ def controler(r, t):
         return [f"CT-2 : sources illisibles ({x})"]
     lu = lire(r, f"contrats/{t}/lu.txt") if (d / "lu.txt").exists() else ""
     tk = lire(r, f"tickets/{t}.md")
-    for nom in ("producteur", "juge"):
+    for nom in ("producteur", "juge", "testeur"):
         if not (d / f"{nom}.json").exists():
             err.append(f"CT-12 : contrat {nom} absent"); continue
         c = json.loads((d / f"{nom}.json").read_text(encoding="utf-8"))
@@ -210,7 +242,9 @@ def controler(r, t):
             err.append(f"CT-3 : {nom} périmé, sources modifiées : {perimes or 'liste des sources'}")
         if nom == "producteur" and set(c.get("fichiers_ecriture", [])) != set(section(tk, "Périmètre")):
             err.append("CT-4 : périmètre d'écriture du producteur ≠ périmètre du ticket")
-        manque = [x for x in section(tk, "Critères") if x not in c.get("postconditions", []) + [g.removeprefix("Critère : ").removesuffix(" (oui/non)") for g in c.get("grille", [])]]
+        recopies = c.get("postconditions", []) + [g.removeprefix("Critère : ").removesuffix(" (oui/non)") for g in c.get("grille", [])]
+        recopies += [re.sub(r"^Critère \d+ \([^)]*\) : ", "", x) for x in c.get("postconditions", [])]
+        manque = [x for x in section(tk, "Critères") if x not in recopies]
         if manque:
             err.append(f"CT-5 : {nom} : critère non recopié mot pour mot : {manque[0][:60]}")
         corps = md.split("\n---\n", 1)[-1]
@@ -224,7 +258,7 @@ def controler(r, t):
         mots = [m for m in MOTS_RENVOI if m in corps.lower()]
         if etrangers or mots:
             err.append(f"CT-8 : {nom} : renvoi implicite : {sorted(etrangers) + mots}")
-        sorties = set(frais["producteur"]["sortie"]) | set(frais["juge"]["sortie"]) | {f"contrats/{t}/producteur.md"}
+        sorties = {x for k in frais.values() for x in k["sortie"] + k["fichiers_ecriture"]} | {f"contrats/{t}/producteur.md"}
         morts = [f for f in c.get("fichiers_lecture", []) + c.get("fichiers_ecriture", []) if not (r / f).exists() and f not in sorties]
         morts += [s for s in re.findall(r"[\w./-]+\.(?:md|json|yml)", " ".join(c.get("sources", {}).values())) if "T-xxx" not in s and not (r / s).exists()]
         if morts:
@@ -311,7 +345,7 @@ if __name__ == "__main__":
     if a[:1] == ["--lu"] and len(a) == 3:
         d = RACINE / f"contrats/{a[1]}"
         with open(d / "lu.txt", "a", encoding="utf-8", newline="\r\n") as f:
-            for n in ("producteur", "juge"):
+            for n in ("producteur", "juge", "testeur"):
                 f.write(f"{n}.md {sha((d / f'{n}.md').read_bytes())} {a[2]}\n")
         sys.exit(0)
     if a == ["--prouver"]:
