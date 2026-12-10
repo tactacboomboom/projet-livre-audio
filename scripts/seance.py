@@ -187,7 +187,8 @@ def controler(wt, t, reg, racine):
         m = re.search(rf"^## {titre}[^\n]*\n(.*?)(?=^## |\Z)", cm, re.S | re.M)
         return [l[2:] for l in m.group(1).splitlines() if l.startswith("- ")] if m else []
     ok_src = autorisees(wt, t) if (wt / f"contrats/{t}/producteur.json").exists() else set()
-    hors = [x for x in sec("Sources déclarées") + sec("Fichiers que la séance chargeait") if x not in ok_src and not any(a in x for a in ("hook", "SessionStart", "consigne", "contrat"))]
+    permise = lambda x: x in ok_src or x.replace("\\", "/").endswith(f"{wt.name}/CLAUDE.md") or ("SessionStart" in x and f"{t}-producteur" in x and " et " not in x)
+    hors = sorted({x for x in sec("Sources déclarées") + sec("Fichiers que la séance chargeait") if not permise(x)})
     if not cm or hors:
         err.append(f"SE-5 : déclaration absente, ou source non prévue : {hors}")
     if lignes and lignes[-1].get("contrat_sha256") != sha((Path(racine) / f"contrats/{t}/producteur.md").read_bytes()):
@@ -214,7 +215,7 @@ def prouver():
     shutil.copytree(RACINE, d, ignore=shutil.ignore_patterns("__pycache__"))
     t = json.loads((d / "etat.json").read_text(encoding="utf-8"))["en_cours"]["ticket"]
     git(d, "add", "-A"); git(d, "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m", "copie de preuve")
-    git(d, "switch", "-q", "-c", f"ticket/{t}")
+    git(d, "switch", "-q", "--ignore-other-worktrees", "-C", f"ticket/{t}")
     cas = [("garde refuse une écriture sans observation ni déclaration", lambda: not garde(d)[0])]
     def avec_obs():
         (d / f"tickets/{t}").mkdir(exist_ok=True)
@@ -226,8 +227,8 @@ def prouver():
         return garde(d)[0]
     cas.append(("garde accepte quand les deux sont là (témoin)", avec_decl))
     def hors_sprint():
-        git(d, "switch", "-q", "-c", "ticket/T-999-9")
-        r = not garde(d)[0]; git(d, "switch", "-q", f"ticket/{t}"); return r
+        git(d, "switch", "-q", "--ignore-other-worktrees", "-C", "ticket/T-999-9")
+        r = not garde(d)[0]; git(d, "switch", "-q", "--ignore-other-worktrees", f"ticket/{t}"); return r
     cas.append(("garde refuse une branche ticket/* sans ticket du sprint", hors_sprint))
     def debut():
         import io, contextlib
@@ -251,7 +252,7 @@ def prouver():
                 print("  témoin non vert :", controler(d, t, reg, d)); return False
             reg = piege(reg) or reg
             r = any(x.startswith(code) for x in controler(d, t, reg, d))
-            git(d, "checkout", "-q", "--", "."); git(d, "switch", "-q", f"ticket/{t}")
+            git(d, "checkout", "-q", "--", "."); git(d, "switch", "-q", "--ignore-other-worktrees", f"ticket/{t}")
             return r
         return f
     def sale(reg):
