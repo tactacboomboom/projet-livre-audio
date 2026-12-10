@@ -1,0 +1,25 @@
+{
+    "id":  "C-030-decoupeur",
+    "ticket":  "SaaS v1, étape 30 (Sprint Planning, sujet 3 : découpe de T-001, T-002, T-003 en tickets du jour)",
+    "but":  "Découper chaque ticket sélectionné du sprint S-01 en tickets d\u0027une journée au plus, qui couvrent 100 % des critères du parent, à périmètres de fichiers disjoints.",
+    "preconditions":  "Sprint Goal et tickets parents entiers (critères numérotés) fournis dans l\u0027entrée",
+    "postconditions":  "chaque ticket du jour a un parent, des critères oui/non, une liste de critères couverts, un périmètre pris dans les fichiers autorisés du parent et un ordre ; les partages de fichiers inévitables sont décrits en blocages",
+    "invariants":  "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+    "format":  "JSON {tickets_du_jour, blocages}",
+    "outils":  [
+
+               ],
+    "protocole":  "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+    "fichiers_lecture":  [
+                             "backlog/tickets/T-001.md",
+                             "backlog/tickets/T-002.md",
+                             "backlog/tickets/T-003.md",
+                             "sprints/S-01/sprint-backlog.md"
+                         ],
+    "fichiers_ecriture":  [
+                              "tickets/*"
+                          ],
+    "limites":  "n\u0027ouvre aucun fichier ; ne crée aucune exigence ; n\u0027invente aucun fichier hors des fichiers autorisés",
+    "sortie":  "seances/AP-partie-e-etapes-28-a-30/agents/\u003ctour\u003e-decoupeur-opus/sortie.json, fichiers tickets/ écrits par le script",
+    "budget_usd":  0.6
+}

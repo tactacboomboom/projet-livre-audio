@@ -45,3 +45,6 @@
 {"agent": "juge-sonnet-ap-t1", "modele": "sonnet", "cout_usd": 0.07676279999999999, "date": "2026-12-10"}
 {"agent": "juge-opus-ap-t2", "modele": "opus", "cout_usd": 0.14076899999999998, "date": "2026-12-10"}
 {"agent": "juge-sonnet-ap-t2", "modele": "sonnet", "cout_usd": 0.07442080000000001, "date": "2026-12-10"}
+{"agent": "decoupeur-opus-ap-t1", "modele": "opus", "cout_usd": 0.129805, "date": "2026-12-10"}
+{"agent": "juge-aveugle-sonnet-ap-t1", "modele": "sonnet", "cout_usd": 0.0641228, "date": "2026-12-10"}
+{"agent": "juge-aveugle-sonnet-ap-t2", "modele": "sonnet", "cout_usd": 0.0518068, "date": "2026-12-10"}
