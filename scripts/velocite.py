@@ -53,7 +53,7 @@ def entier(x):
     return isinstance(x, int) or (isinstance(x, str) and re.fullmatch(r"\d+", x.strip()) is not None)
 
 
-def calculer(r, sprint, choix):
+def calculer(r, sprint, choix, depense=None):
     t_cap, cap = capacite_md(r)
     ta, rd, hist = tailles(r), ready(r), historique(r)
     erreurs = []
@@ -75,6 +75,7 @@ def calculer(r, sprint, choix):
     if charge > cap["capacite"]:
         erreurs.append(f"VE-3 : charge {charge} > capacité {cap['capacite']}")
     b, dep = budget(r)
+    dep = dep if depense is None else depense  # dépense figée au planning : le recalcul ne bouge pas quand le registre grandit
     reste_points = sum(int(v) for v in ta.values() if entier(v))
     cout_point = round(sum(h["cout_usd"] for h in derniers) / max(1, sum(h["points_done"] for h in derniers)), 4) if derniers else None
     return dict(
@@ -86,8 +87,9 @@ def calculer(r, sprint, choix):
         budget_usd=b, depense_usd=round(dep, 2), reste_usd=round(b - dep, 2),
         points_restants_backlog=reste_points,
         cout_usd_par_point=cout_point,
-        cout_projete_jusqu_a_PG_001=round(cout_point * reste_points, 2) if cout_point is not None else None,
-        cout_max_par_point_pour_tenir_le_budget=round((b - dep) / reste_points, 4) if reste_points else None,
+        cout_projete_jusqu_a_PG_001=round(cout_point * reste_points, 2) if cout_point is not None else
+        "hypothèse : inconnu au sprint 1 (aucun point Done, donc aucun coût par point mesuré) ; plafond qui tient le budget = reste / points restants",
+        cout_max_par_point_pour_tenir_le_budget=round(round(b - dep, 2) / reste_points, 4) if reste_points else None,
         source="scripts/velocite.py",
     ), erreurs
 
@@ -123,7 +125,7 @@ def verifier(r=RACINE):
     for f in sorted(r.glob("sprints/S-*/capacite.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         choix = list((d.get("charge_essai") or {}).get("tickets", {}))
-        re_d, err = calculer(r, d["sprint"], choix)
+        re_d, err = calculer(r, d["sprint"], choix, depense=d["depense_usd"])
         if err or re_d != d:
             print(f"ÉCHEC {f.relative_to(r).as_posix()} : {err or 'ne se recalcule pas à l’identique'}"); ok = False
         else:

@@ -41,3 +41,7 @@
 {"agent": "juge-sonnet-ao-t1", "modele": "sonnet", "cout_usd": 0.1309588, "date": "2026-12-10"}
 {"agent": "juge-opus-ao-t2", "modele": "opus", "cout_usd": 0.154809, "date": "2026-12-10"}
 {"agent": "juge-sonnet-ao-t2", "modele": "sonnet", "cout_usd": 0.0847408, "date": "2026-12-10"}
+{"agent": "juge-opus-ap-t1", "modele": "opus", "cout_usd": 0.1566258, "date": "2026-12-10"}
+{"agent": "juge-sonnet-ap-t1", "modele": "sonnet", "cout_usd": 0.07676279999999999, "date": "2026-12-10"}
+{"agent": "juge-opus-ap-t2", "modele": "opus", "cout_usd": 0.14076899999999998, "date": "2026-12-10"}
+{"agent": "juge-sonnet-ap-t2", "modele": "sonnet", "cout_usd": 0.07442080000000001, "date": "2026-12-10"}

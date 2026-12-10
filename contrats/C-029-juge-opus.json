@@ -1,0 +1,16 @@
+{
+ "id": "C-029-juge-opus",
+ "ticket": "SaaS v1, étapes 28 et 29 (capacité, vélocité, budget ; Sprint Planning pourquoi et quoi)",
+ "but": "Dire si la capacité, la charge d'essai et le budget suivent l'étape 28, si le Sprint Goal dit pourquoi le sprint a de la valeur et reste vrai si un ticket change, et si la sélection suit l'étape 29.",
+ "preconditions": "texte des étapes 28 et 29, PG-001, capacite.md, capacite.json, sprint-backlog.md, tailles et ordre des tickets, liste ready, titres et récits des tickets sélectionnés fournis dans l'entrée ; aucune liste de défauts plantés",
+ "postconditions": "un verdict oui/non par question, chaque défaut avec une citation retrouvée mot pour mot dans l'entrée",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "format": "JSON {capacite, sprint_goal, selection, exigences_ajoutees, decisions_utilisateur}",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "fichiers_lecture": ["sprints/S-01/*", "scrum/capacite.md", "backlog/product-goal.md", "backlog/estimations.md", "backlog/ready.md", "backlog/tickets/*.md"],
+ "fichiers_ecriture": ["juges/*"],
+ "limites": "ne propose aucune correction ; ne crée aucune exigence ; ne note pas ; n'ouvre aucun fichier",
+ "sortie": "seances/AP-partie-e-etapes-28-a-30/juges/<tour>-<nom>/sortie.json (assemblé par le script)",
+ "budget_usd": 0.5
+}

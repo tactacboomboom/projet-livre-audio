@@ -22,7 +22,7 @@
   "reste_usd": 3.98,
   "points_restants_backlog": 33,
   "cout_usd_par_point": null,
-  "cout_projete_jusqu_a_PG_001": null,
-  "cout_max_par_point_pour_tenir_le_budget": 0.1205,
+  "cout_projete_jusqu_a_PG_001": "hypothèse : inconnu au sprint 1 (aucun point Done, donc aucun coût par point mesuré) ; plafond qui tient le budget = reste / points restants",
+  "cout_max_par_point_pour_tenir_le_budget": 0.1206,
   "source": "scripts/velocite.py"
 }
