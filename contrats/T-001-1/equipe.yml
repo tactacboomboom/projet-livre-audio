@@ -1,0 +1,50 @@
+# Étape 33 du SaaS v1 : équipe du jour de T-001-1. Contrôlé par scripts/equipe.py.
+ticket: T-001-1
+pool: roles/pool.md
+pool_sha256: 2c96711b66816b48f3ba1259b440a08cb5b46ba09332b760d8368e46ae00390e
+plafond: 3
+date: 2026-12-10
+provenance: Claude (séance AQ), formation proposée sur mandat ; validation de l'utilisateur à noter dans valide_par
+valide_par: l'utilisateur, « Ok » (séance AQ, 2026-12-10), après l'explication des 3 rôles et des 9 règles
+risques:
+  - id: R1
+    texte: une licence dont le nom contient « ND », ou un licence.json à qui manque un des quatre champs, passe le contrôle ; l'outil traiterait alors un livre qu'on n'a pas le droit d'adapter (critères 4 et 5)
+  - id: R2
+    texte: un motif accepté par le ticket (« domaine public » ou « licence autorisant l'adaptation : <nom> ») est refusé ; l'outil bloquerait un livre libre (critères 2 et 3)
+  - id: R3
+    texte: la CI ne tourne pas ; aucun test ne rejoue les critères oui/non, et le « fait » reposerait sur un récit (critère 1 et tous les autres)
+equipe:
+  - role: Software Engineer
+    type: producteur
+    risque: R2
+    seance: production de T-001-1
+    raison: le ticket est de la logique de domaine pure (lire licence.json, décider oui ou non, code d'erreur) ; couche domain/, nœud TRANSFORM ; ni service, ni interface
+  - role: Compliance Engineer
+    type: juge
+    risque: R1
+    seance: jugement de T-001-1, distincte de la production
+    raison: le risque qui coûte le plus est réglementaire (droit d'adaptation) ; ce rôle juge si chaque refus et chaque accord suit la règle de libre disposition du ticket
+  - role: QA Engineer / SDET
+    type: script
+    risque: R3
+    seance: production de T-001-1
+    raison: rôle transversal de la zone ROBUSTESSE ; écrit le test qui rejoue les cinq critères oui/non du ticket, pour que « fait » vienne d'un test et non d'un récit
+ecartes:
+  - role: Backend Engineer
+    raison: aucun service ni couche application/ dans ce ticket
+  - role: Application Security Engineer
+    raison: pas de surface d'attaque ; licence.json est rempli par l'utilisateur lui-même
+  - role: Security Engineer
+    raison: aucune identité ni authentification en jeu
+  - role: Penetration Tester
+    raison: aucun adversaire dans le cas d'usage (un seul utilisateur, sur sa machine)
+  - role: Business Analyst / AMOA
+    raison: les critères sont déjà fixés et la DoR est verte ; rien à traduire
+  - role: Product Manager
+    raison: idem, la définition est figée au ticket
+  - role: Tech Lead
+    raison: aucune décision d'architecture dans deux petits fichiers ; plafond de 3
+  - role: Data Engineer
+    raison: aucun pipeline de données dans ce ticket
+  - role: CISO
+    raison: rôle de direction ; ici, il serait décoratif
