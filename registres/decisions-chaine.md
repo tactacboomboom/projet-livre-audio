@@ -62,3 +62,27 @@ provenance: Claude sur mandat de l'utilisateur (« Je te mandate le choix du tra
 - b. B-001/BRD-23 ⮌ M-001/MRD-11 (volatilité) : **non** : recopie du parent sans transformation ; l'aval re-dérive l'amont (contraire à la nilpotence visée par les gabarits). Lien faux non vu par les juges : compte pour le taux de fuite (1 sur 2).
 
 Bilan : {'garder': 24, 'corriger': 14, 'rien': 4, 'supprimer': 4} ; décidé par Claude, pas par l'utilisateur. Corrections non appliquées dans cette séance : descendants « à revoir ». Pas de git : ni fusion ni tag chaine-v1.
+
+## Application (séance AM, 2026-12-10)
+
+18 lignes « corriger » ou « supprimer », traitées par Claude sur mandat (D1). Verrous 8/8 et linéage OUI après application (110 nœuds, 0 périmé).
+
+| élément | fait |
+|---|---|
+| MRD-1 (nuance CT-3) | « pour la plupart de mes livres, même si une partie peut s'y trouver » |
+| MRD-7 | force dominante non sourcée → « inconnu (voir MRD-8) » |
+| BRD-20 | phrase « routine quotidienne » retirée (lien faux : absente de MRD-5 et MRD-11 ; reste dans Hors V1) |
+| BRD-2 | statut « candidate (non validée) », corrélation externe non testée |
+| BRD-1 / BRD-9 | incertitude n = 1 ajoutée ; BRD-1 hérite aussi de MRD-3 |
+| F-4 | « y compris les propres notes de l'auteur » ; hérite aussi de H-001@v1 |
+| O-3 et Hors V1 du PRD (routine) | parent BRD-20 → BRD-4, preuve laissée « supposée » |
+| S-4 | premier niveau de la table des matières ; signets = moyen supposé |
+| S-9 (2 juges) | égalité stricte → écart < 5 % (F-5), échecs listés ; code 50 redéfini ; jointure alignée |
+| S-18 (2 juges) | **supprimer → corriger** : codes 30 et 50 déclarés venant de S-4 et S-9, parents F-3 et F-5 ajoutés |
+| S-19 | **supprimer → corriger** : seule la phrase sans parent (« rejet réel de story ») est retirée |
+| S-21 | **supprimer → corriger** : « Windows », sans parent, retiré |
+| Hors V1 du PRD → SRD | « mesurer les livres lus par an » ajouté au Hors V1 du SRD (⮌ P-1) |
+| 4 lignes H-001@v1→INT-H-001 (sonnet) : Exigences du produit ; Liste des passages retirés ; INT-5 / CT-16 à CT-18 ; CT-10 | **corriger → garder** : l'interview contient les mots de l'utilisateur, marqués « oui » ; exigences produit reprises par D3 (horizon 2e parent) ; CT-10 et CT-16 à CT-18 attendent l'horizon v2 (D2) |
+
+Raison des changements de décision : supprimer une section du gabarit SRD vide une case obligatoire ; la faute relevée par les juges était une phrase, pas la section.
+Avant correction : copie hors projet (scratchpad de la séance). Pas de git ici : ni tag chaine-v2 ni fusion.
