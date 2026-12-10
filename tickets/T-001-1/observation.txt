@@ -1,0 +1,7 @@
+horodatage: 2026-12-10T17:45:27
+pwd: C:\Users\bensa\wt\livre-audio-T-001-1
+branche: ticket/T-001-1
+base: sprint/S-01 9d8d37f4b76b029650b8ada542b9b0a6eb807185
+head: 9d8d37f4b76b029650b8ada542b9b0a6eb807185
+git_status: propre
+chargerait: ['CLAUDE.md']
