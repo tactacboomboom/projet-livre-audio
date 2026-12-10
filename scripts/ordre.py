@@ -84,7 +84,7 @@ def prouver():
     pieges = {
         "parent": ("parent_hash: ", "parent_hash: 0"),
         "ordre total": ("| 2 | T-002 |", "| 1 | T-002 |"),
-        "tickets": ("| 12 | T-012 |", "| 12 | T-099 |"),
+        "tickets": ("| T-012 |", "| T-099 |"),
         # inversion : échanger les rangs 1 et 2
         "dépendance inversée T-002": ("| 1 | T-001 |", "| 2 | T-001 |", "| 2 | T-002 |", "| 1 | T-002 |"),
         "raison manquante T-001": ("porte légale : sans attestation, aucune étape ne démarre (premier rang)", ""),

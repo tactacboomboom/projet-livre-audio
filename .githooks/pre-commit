@@ -1,0 +1,5 @@
+#!/bin/sh
+# Étape 27 : un statut « ready » n'entre que par la porte DoR (backlog/ready.md = sortie exacte de scripts/dor.py --porte).
+if git diff --cached --name-only | grep -q '^backlog/\|^scrum/capacite.md'; then
+  exec python -X utf8 scripts/dor.py --porte --verifier
+fi

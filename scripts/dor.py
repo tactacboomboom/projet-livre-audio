@@ -118,8 +118,89 @@ def prouver(racine=RACINE):
     return res
 
 
+# Étape 27 : porte Definition of Ready sur tout le backlog, dans l'ordre de backlog/ordre.md.
+PORTE = "backlog/ready.md"
+CASES = [("valeur", ["DR-2"]), ("critères oui/non", ["DR-3"]), ("parents à jour", ["DR-1", "DR-9", "chaîne"]),
+         ("taille ≤ 1 jour", ["DR-7"]), ("dépendances levées", ["DR-6", "deps"]), ("fichiers autorisés", ["DR-4", "DR-5"]),
+         ("ambiguïté 0", ["DR-8"])]
+
+
+def porte(racine=RACINE):
+    """→ (texte de ready.md, statuts {id: (ready?, motifs)}, capacité, points ready en tête)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import check_ticket, ordre
+    _, _, lignes = ordre.lire(racine)
+    refus = check_ticket.verifier(racine)
+    cap = int(re.search(r"^\| 1 \|(?:[^|]*\|){4} (\d+) \|$", (racine / "scrum/capacite.md").read_text(encoding="utf-8"), re.M).group(1))
+    statuts, rangs = {}, {l["id"]: l["rang"] for l in lignes}
+    for l in sorted(lignes, key=lambda l: l["rang"]):
+        k = l["id"]
+        ko = set(verifier_ticket(racine / f"backlog/tickets/{k}.md", racine))
+        if any("chaîne" in y or "epic parente" in y or "linéage" in y for y in refus.get(k, [])):
+            ko.add("chaîne")
+        if any(not statuts.get(d, (False,))[0] or rangs.get(d, 99) > l["rang"] for d in l["deps"]):
+            ko.add("deps")
+        statuts[k] = (not ko, sorted(ko))
+    tete, pts = True, 0
+    for l in sorted(lignes, key=lambda l: l["rang"]):
+        tete = tete and statuts[l["id"]][0]
+        if tete and pts < cap:
+            pts += int(l["taille"]) if l["taille"].isdigit() else 0
+    lig = ["| rang | ticket | " + " | ".join(c for c, _ in CASES) + " | statut | motifs |",
+           "|---" * (len(CASES) + 4) + "|"]
+    for l in sorted(lignes, key=lambda l: l["rang"]):
+        ok, ko = statuts[l["id"]]
+        cases = " | ".join("🟥" if set(r) & set(ko) else "🟩" for _, r in CASES)
+        lig.append(f"| {l['rang']} | {l['id']} | {cases} | {'ready' if ok else 'candidat'} | {', '.join(ko) or '—'} |")
+    texte = (f"# Porte Definition of Ready (étape 27)\n\nÉcrit par `python -X utf8 scripts/dor.py --porte` ; ne pas modifier à la main "
+             f"(hook pre-commit). DoR appliquée : {sha((racine / 'backlog/DoR.md').read_bytes())[:12]}.\n\n" + "\n".join(lig) +
+             f"\n\nCapacité du sprint 1 (scrum/capacite.md) : {cap} points · ready en tête de backlog : {pts} points · "
+             f"bouton 27 : {'OUI' if pts >= cap else 'NON'}\n")
+    return texte, statuts, cap, pts
+
+
+def verifier_porte(racine=RACINE):
+    f = racine / PORTE
+    return f.exists() and f.read_text(encoding="utf-8") == porte(racine)[0]
+
+
+def prouver_porte(racine=RACINE):
+    """La porte refuse : une dépendance non prête (cascade), un ready.md écrit à la main."""
+    import shutil, tempfile
+    res = []
+    with tempfile.TemporaryDirectory() as d:
+        r = Path(d)
+        for p in ("backlog", "docs", "horizon", "registres", "scrum", "scripts"):
+            shutil.copytree(racine / p, r / p, ignore=shutil.ignore_patterns("__pycache__"))
+        _, s, _, _ = porte(r)
+        res.append(("sain", s["T-001"][0] and not s["T-012"][0]))
+        f = r / "backlog/tickets/T-002.md"
+        f.write_text(f.read_text(encoding="utf-8").replace("- aucune\r\n", "- laquelle ?\r\n", 1).replace("## Questions ouvertes\n- aucune", "## Questions ouvertes\n- laquelle ?"), encoding="utf-8")
+        _, s, _, _ = porte(r)
+        res.append(("DR-8 sur T-002, et T-003 en cascade", not s["T-002"][0] and s["T-003"][1] == ["deps"]))
+        texte = porte(r)[0]
+        (r / PORTE).write_text(texte, encoding="utf-8", newline="\n")
+        sain = verifier_porte(r)
+        (r / PORTE).write_text(texte.replace("| candidat |", "| ready |", 1), encoding="utf-8", newline="\n")
+        res.append(("ready.md à la main", sain and not verifier_porte(r)))
+    return res
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--porte" in a:
+        texte, s, cap, pts = porte()
+        if "--prouver" in a:
+            r = prouver_porte()
+            print(" · ".join(f"{k} {'✓' if ok else '✗'}" for k, ok in r))
+            sys.exit(0 if all(ok for _, ok in r) else 1)
+        if "--verifier" in a:  # hook pre-commit : ready.md doit être la sortie exacte de la porte
+            ok = verifier_porte()
+            print("OK : ready.md = porte DoR" if ok else "REFUS : backlog/ready.md ne correspond pas à la porte DoR (relancer dor.py --porte)")
+            sys.exit(0 if ok else 2)
+        (RACINE / PORTE).write_text(texte, encoding="utf-8", newline="\n")
+        print(texte)
+        sys.exit(0 if pts >= cap else 1)
     if "--correspondance" in a:
         e = correspondance()
         print("correspondance DR ↔ champ ↔ fonction :", e or "complète")

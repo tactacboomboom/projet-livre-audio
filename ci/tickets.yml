@@ -12,3 +12,5 @@ jobs:
         with: {python-version: "3.12"}
       - run: python -X utf8 scripts/check_ticket.py --prouver
       - run: python -X utf8 scripts/check_ticket.py
+      - run: python -X utf8 scripts/dor.py --porte --prouver
+      - run: python -X utf8 scripts/dor.py --porte --verifier
