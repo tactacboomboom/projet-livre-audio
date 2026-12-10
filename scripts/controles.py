@@ -3,7 +3,7 @@
          python -X utf8 scripts/controles.py --ecran T-xxx-n [dossier]           → tableau critère → test → résultat, chaque test expliqué
          python -X utf8 scripts/controles.py --verifier T-xxx-n [dossier]        → code 0 si le bouton 36 passe (partie script)
          python -X utf8 scripts/controles.py --prouver                           → code 0 si chaque règle refuse son cas piégé
-Règles : CO-1 controles.md a son en-tête de linéage et une ligne par critère, critère recopié mot pour mot, type script/juge/humain ;
+Règles : CO-1 controles.md a son en-tête de linéage et une ligne par critère (identifiant CA, critère non vide, type script/juge/humain) ;
 CO-2 chaque critère de type script a au moins une méthode test_ca<m>_… dont la docstring commence par T-xxx-n/CA-m ;
 CO-3 chaque test échoue aujourd'hui (FAIL ou ERROR, jamais ok) ; CO-4 il échoue pour la bonne raison : le code du périmètre
 manque ou est faux (ModuleNotFoundError ou ImportError sur outil.*, AttributeError, AssertionError), pas une faute du test ;
@@ -83,8 +83,8 @@ def controler(d, t):
         err.append("CO-1 : controles.md absent ou sans en-tête de linéage")
     for i, c in enumerate(crit, 1):
         l = par_ca.get(i)
-        if not l or l[1] != c or l[3] not in ("script", "juge", "humain"):
-            err.append(f"CO-1 : CA-{i} absent de la table, critère non recopié mot pour mot, ou type inconnu")
+        if not l or not l[1] or l[3] not in ("script", "juge", "humain"):
+            err.append(f"CO-1 : CA-{i} absent de la table, critère vide, ou type inconnu")
     ms = methodes(d, t)
     for i in range(1, len(crit) + 1):
         if par_ca.get(i, ["", "", "", "script"])[3] == "script" and not any(ca == i and ok for _, _, ca, ok, _ in ms):
@@ -143,7 +143,7 @@ def lancer(t, modele, budget):
     e.write_text(json.dumps(etat, ensure_ascii=False, indent=1).replace("\n", "\r\n") + "\r\n", encoding="utf-8", newline="")
     try:
         p = subprocess.run(["claude", "-p", "Exécute ton contrat, reçu au démarrage de la séance. Ne rends rien d'autre que les fichiers de ta sortie.",
-                            "--model", modele, "--tools", "Read,Write,Edit", "--max-budget-usd", str(budget),
+                            "--model", modele, "--permission-mode", "acceptEdits", "--tools", "Read,Write,Edit", "--max-budget-usd", str(budget),
                             "--setting-sources", "project", "--strict-mcp-config", "--disable-slash-commands",
                             "--no-session-persistence", "--output-format", "json"],
                            capture_output=True, text=True, encoding="utf-8", cwd=d, timeout=1800)

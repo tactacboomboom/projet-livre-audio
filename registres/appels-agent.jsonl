@@ -49,3 +49,4 @@
 {"agent": "juge-aveugle-sonnet-ap-t1", "modele": "sonnet", "cout_usd": 0.0641228, "date": "2026-12-10"}
 {"agent": "juge-aveugle-sonnet-ap-t2", "modele": "sonnet", "cout_usd": 0.0518068, "date": "2026-12-10"}
 {"agent": "declaration-T-001-1", "modele": "sonnet", "cout_usd": 0.04764890000000001, "date": "2026-12-10"}
+{"agent": "testeur-T-001-1", "modele": "sonnet", "cout_usd": 0.11871849999999999, "date": "2026-12-10"}
