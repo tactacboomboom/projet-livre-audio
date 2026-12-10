@@ -67,7 +67,7 @@ def controler(r, sprint):
                 err.append(f"TJ-4 : {tid} touche {x}, hors des fichiers autorisés de {p}")
             for y, autre in proprio.items():
                 if x == y or x.startswith(y.rstrip("/") + "/") or y.startswith(x.rstrip("/") + "/"):
-                    # Contournement séance AP : partage toléré s'il est déclaré par les deux tickets (« partage: » dans l'en-tête)
+                    # Accepté par l'utilisateur (séance AP, « faut juste le tracer ») : partage toléré s'il est déclaré par les deux tickets (« partage: » dans l'en-tête)
                     # et que leurs ordres diffèrent (exécution l'un après l'autre, jamais en parallèle). Noté au registre des fuites.
                     declare = lambda f_: x in [s.strip() for s in (entete(f_.read_text(encoding="utf-8")) or {}).get("partage", "").split(",") if s.strip()]
                     if not (declare(f) and declare(r / f"tickets/{autre}.md")):
