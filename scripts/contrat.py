@@ -29,7 +29,7 @@ SOURCES = {  # nom → chemin ; chaque contrat porte l'empreinte de chacune
     "contrat_type": "protocole/contrat-type.md",
     "grille_type": "protocole/grille-type.md",
     "equipe": "contrats/{t}/equipe.yml",
-    "capacite": "sprints/S-01/capacite.json",
+    "contrat_horizon": "horizon/contrat-horizon.md",
 }
 INVARIANTS = ["R-03", "R-04", "R-07", "R-10"]
 EXTRAITS = [  # (id SRD, début, fin incluse) : morceaux recopiés tels quels du SRD
@@ -90,9 +90,7 @@ def assembler(r, t):
     srd, ax = lire(r, "docs/srd/SRD.md"), lire(r, "protocole/axiomes.md")
     eq = equipe(r, t)
     emp = {k: sha((r / v.format(t=t)).read_bytes()) for k, v in SOURCES.items()}
-    cap = json.loads(lire(r, "sprints/S-01/capacite.json"))
-    taille = int(entete(tk)["taille"])
-    budget = round(min(cap["cout_max_par_point_pour_tenir_le_budget"] * taille, 0.02), 2)
+    budget = float(re.search(r"^- budget_usd: ([\d.]+)", lire(r, "horizon/contrat-horizon.md"), re.M).group(1))
     invariants = [regle(ax, x) for x in INVARIANTS]
     protocole = f"P-001@v1 {emp['protocole']}"
     grille_type = [l for l in lire(r, "protocole/grille-type.md").splitlines() if re.match(r"^\d\. ", l)]
@@ -149,7 +147,7 @@ def assembler(r, t):
         "limites": f"contrats/{t}/equipe.yml ; backlog/tickets/{tk and entete(tk)['parent']}.md § Hors périmètre ; protocole/axiomes.md",
         "sortie": f"tickets/{t}.md § Périmètre", "format": "docs/srd/SRD.md (S-12)",
         "outils": "protocole/contrat-type.md (outils permis) ; choix de Claude sur mandat",
-        "budget_usd": f"sprints/S-01/capacite.json × taille du ticket, plafonné au reste du sprint (0,02 $)",
+        "budget_usd": "décision de l'utilisateur « Budget infini » (séance AR) : plus de plafond de sprint ni de ticket ; reste le plafond du projet, horizon/contrat-horizon.md (budget_usd, verrou V-budget)",
         "protocole": "protocole/axiomes.md", "grille": f"tickets/{t}.md § Critères",
         "but": f"tickets/{t}.md (titre, Périmètre)",
     }
@@ -168,7 +166,7 @@ def assembler(r, t):
 def rendre(c, t):
     e = c["empreintes"]
     lignes = ["---", f"id: {c['id']}", f"parent: {t}", f"parent_hash: {e['ticket']}",
-              "provenance: scripts/contrat.py (étape 34), assemblé depuis le ticket, le SRD, la DoD, le protocole, le contrat-type, la grille-type, l'équipe et la capacité"]
+              "provenance: scripts/contrat.py (étape 34), assemblé depuis le ticket, le SRD, la DoD, le protocole, le contrat-type, la grille-type, l'équipe et le contrat de l'horizon"]
     lignes += [f"empreinte_{k}: {v}" for k, v in e.items()]
     lignes += ["---", f"# Contrat de l'agent {c['id'].rsplit('-', 1)[1]} de {t}", "", "## But", c["but"], ""]
     for k, titre in ORDRE_MD:

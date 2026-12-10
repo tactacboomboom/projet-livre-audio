@@ -2,7 +2,7 @@
 id: T-001-1-producteur
 parent: T-001-1
 parent_hash: 2e092b333ab3040f10ff1f24b2f5113ab6efe36042a009362c04f56e0c8383ce
-provenance: scripts/contrat.py (étape 34), assemblé depuis le ticket, le SRD, la DoD, le protocole, le contrat-type, la grille-type, l'équipe et la capacité
+provenance: scripts/contrat.py (étape 34), assemblé depuis le ticket, le SRD, la DoD, le protocole, le contrat-type, la grille-type, l'équipe et le contrat de l'horizon
 empreinte_ticket: 2e092b333ab3040f10ff1f24b2f5113ab6efe36042a009362c04f56e0c8383ce
 empreinte_srd: 91a96250b05065b39fd24b677935b28fc772e610c2ef515e62143ede78d79628
 empreinte_dod: 5fed20616a19b2b2485e443008b4fdedc7984538bd09e0278d9f09462b8e2a69
@@ -10,7 +10,7 @@ empreinte_protocole: 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678
 empreinte_contrat_type: f43ab4fbf6f3a1171f74c4a1a82e1cc4015b773a8839dc4d53b2008a8c2f3098
 empreinte_grille_type: 01d06ee66b804d23836c1485e824193ec4d9e0bef2a9e12fc179439e87ee7c4b
 empreinte_equipe: c691d5aaa1ae9dff70e7f83eed445c73018cba2f484b69f6f6e7bb8ad5bd4141
-empreinte_capacite: bd8fc667d630480d454d8c07e030c0a7b66e5d3c9e56ff772614863f8d38a8c7
+empreinte_contrat_horizon: 29909b2b6cff0d176d86e89397ab94fca0ae68540f3c98f33fccaf11b62de558
 ---
 # Contrat de l'agent producteur de T-001-1
 
@@ -71,7 +71,7 @@ Code Python 3 dans les fichiers du périmètre, rien d'autre.
 - outil/licence.py
 
 ## Budget (USD)
-0.02
+10.0
 
 ## Protocole
 P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21

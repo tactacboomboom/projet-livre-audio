@@ -51,7 +51,7 @@
   "outil/erreurs.py",
   "outil/licence.py"
  ],
- "budget_usd": 0.02,
+ "budget_usd": 10.0,
  "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
  "grille": [
   "erreurs.py définit-il une erreur de code 10 avec un message en français ? (oui/non)",
@@ -74,7 +74,7 @@
   "sortie": "tickets/T-001-1.md § Périmètre",
   "format": "docs/srd/SRD.md (S-12)",
   "outils": "protocole/contrat-type.md (outils permis) ; choix de Claude sur mandat",
-  "budget_usd": "sprints/S-01/capacite.json × taille du ticket, plafonné au reste du sprint (0,02 $)",
+  "budget_usd": "décision de l'utilisateur « Budget infini » (séance AR) : plus de plafond de sprint ni de ticket ; reste le plafond du projet, horizon/contrat-horizon.md (budget_usd, verrou V-budget)",
   "protocole": "protocole/axiomes.md",
   "grille": "tickets/T-001-1.md § Critères",
   "but": "tickets/T-001-1.md (titre, Périmètre)"
@@ -87,6 +87,6 @@
   "contrat_type": "f43ab4fbf6f3a1171f74c4a1a82e1cc4015b773a8839dc4d53b2008a8c2f3098",
   "grille_type": "01d06ee66b804d23836c1485e824193ec4d9e0bef2a9e12fc179439e87ee7c4b",
   "equipe": "c691d5aaa1ae9dff70e7f83eed445c73018cba2f484b69f6f6e7bb8ad5bd4141",
-  "capacite": "bd8fc667d630480d454d8c07e030c0a7b66e5d3c9e56ff772614863f8d38a8c7"
+  "contrat_horizon": "29909b2b6cff0d176d86e89397ab94fca0ae68540f3c98f33fccaf11b62de558"
  }
 }

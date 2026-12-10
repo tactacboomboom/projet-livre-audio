@@ -134,6 +134,12 @@ def lancer(t, modele, budget):
     sid = str(uuid.uuid4())
     if sid in reg or list((Path.home() / ".claude/projects").glob(f"*/{sid}.jsonl")):
         sys.exit("ARRÊT : identifiant de séance déjà vu")
+    import v_budget
+    reste = 10.0 - sum((json.loads(l).get("cout_usd") or 0) for l in (RACINE / "registres/appels-agent.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())
+    budget = min(budget, round(reste, 2))
+    ok, raison = v_budget.verifier(RACINE, budget)
+    if not ok:
+        sys.exit(f"ARRÊT : {raison}")
     debut = maintenant()
     p = subprocess.run(["claude", "-p", DECLARER, "--model", modele, "--session-id", sid, "--tools", "Read",
                         "--max-budget-usd", str(budget), *FLAGS], capture_output=True, text=True, encoding="utf-8", cwd=wt, timeout=600)

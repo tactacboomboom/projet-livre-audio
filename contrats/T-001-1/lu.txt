@@ -1,2 +1,4 @@
 producteur.md ed0277587fa259b76681f2a8d9a96b3b0fd66604b5eaa4545e4b378fead0ae47 l'utilisateur, « J'ai lu. move forward » (séance AR, 2026-12-10)
 juge.md 3933566b8a92bdd567398a20a355940306cf25fc8ba4f7d829a236c8014b8011 l'utilisateur, « J'ai lu. move forward » (séance AR, 2026-12-10)
+producteur.md 16cacc77bc75e8f35da81b0a8db9019aa02a7311febbe41b49fb863beba240ea l'utilisateur, « oui » aux 3 lignes changées (budget), séance AR, 2026-12-10
+juge.md b4d21139fe73dc1ed6b5ee86013a676fd594edf9433493f20ee762d78e0eeb73 l'utilisateur, « oui » aux 3 lignes changées (budget), séance AR, 2026-12-10
