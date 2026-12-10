@@ -1,0 +1,15 @@
+# Recalcul de la capacité et de la vélocité (étape 28) : un ticket non Done compté fait échouer le build.
+name: velocite
+on:
+  pull_request:
+    paths: ["sprints/**", "registres/velocite.jsonl", "backlog/estimations.md", "backlog/ready.md", "scrum/capacite.md", "scripts/velocite.py"]
+jobs:
+  velocite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -X utf8 scripts/velocite.py --prouver
+      - run: python -X utf8 scripts/velocite.py --verifier
