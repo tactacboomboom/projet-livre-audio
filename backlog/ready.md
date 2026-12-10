@@ -17,6 +17,6 @@
 | 11 | T-007 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ready | — |
 | 12 | T-009 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ready | — |
 | 13 | T-010 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ready | — |
-| 14 | T-012 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟥 | candidat | DR-8 |
+| 14 | T-012 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ready | — |
 
 Capacité du sprint 1 (scrum/capacite.md) : 12 points · ready en tête de backlog : 12 points · bouton 27 : OUI
