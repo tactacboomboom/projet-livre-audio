@@ -12,5 +12,6 @@
    "PG-001": "51e8b3bc981f747d4791be04b7979c8f83593bd7898b7cc6858373235f22dee7",
    "H-001@v1": "6b6fa0ab60ba00baef8abd5b7fa8e7af148cf70ae5b8a70e2b5685e6f372274f"
   }
- }
+ },
+ "contrat_actif": "contrats/T-001-1/producteur.json"
 }
