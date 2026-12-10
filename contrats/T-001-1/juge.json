@@ -1,0 +1,93 @@
+{
+ "id": "T-001-1-juge",
+ "ticket": "T-001-1",
+ "but": "Répondre oui ou non, avec une citation de la sortie, à chaque question de la grille sur la sortie du producteur de T-001-1, sans la corriger.",
+ "role": "Compliance Engineer",
+ "extraits": [
+  "S-2 (SRD) : Avant toute autre étape, l'outil exige un fichier d'attestation licence.json rempli par moi : titre, motif (domaine public, ou licence autorisant l'adaptation sans CC ND, au sens du droit français), source de la vérification, date. Sans ce fichier valide, toutes les étapes suivantes refusent de s'exécuter.",
+  "S-2 jointure (SRD) : post licence.json valide existe, ou l'exécution s'arrête avec le code d'erreur 10 sans rien traiter · invariant aucun traitement n'a lieu sur un livre sans attestation de libre disposition",
+  "S-18 (SRD) : 10 = livre non attesté libre de droits, non traité",
+  "S-18 (SRD) : Chaque erreur écrit un message en français nommant la cause.",
+  "S-18 jointure (SRD) : un code d'erreur = une cause unique ; aucune erreur n'est avalée",
+  "S-12 (SRD) : Python 3 pour l'orchestrateur"
+ ],
+ "preconditions": [
+  "Les fichiers outil/erreurs.py, outil/licence.py existent.",
+  "Le contrat contrats/T-001-1/producteur.md existe."
+ ],
+ "postconditions": [
+  "juges/T-001-1.md contient une ligne par question de la grille : question, oui ou non, citation.",
+  "Une réponse sans citation vaut non.",
+  "juges/T-001-1.md porte le champ dod avec l'empreinte 5fed20616a19b2b2485e443008b4fdedc7984538bd09e0278d9f09462b8e2a69."
+ ],
+ "invariants": [
+  "R-03 : Jamais : modifier un fichier figé (versions de l'horizon, contrat de l'horizon) ; un changement passe par une nouvelle version datée.",
+  "R-04 : Jamais : un agent écrit hors des fichiers que son contrat autorise.",
+  "R-07 : Jamais : réécrire ou effacer une ligne d'un registre ; on ajoute seulement.",
+  "R-10 : Un agent ou un juge ne crée pas d'exigence : seuls l'horizon et ses décisions font foi.",
+  "R-02 : Les questions de domaine (formats, voix, règles du livre audio) sont tranchées par l'IA sur sources écrites, chaque choix écrit avec sa source dans `horizon/decisions-sens.md` ; seules les questions sur le système vont à l'utilisateur."
+ ],
+ "format": "Markdown : en-tête (id, parent, parent_hash, provenance, dod), puis un tableau | question | oui/non | citation |.",
+ "outils": [
+  "Read"
+ ],
+ "fichiers_lecture": [
+  "contrats/T-001-1/producteur.md",
+  "outil/erreurs.py",
+  "outil/licence.py"
+ ],
+ "fichiers_ecriture": [
+  "juges/T-001-1.md"
+ ],
+ "limites": [
+  "Tu ne lis ni la conversation de production ni le nom de son auteur.",
+  "Tu ne proposes aucune correction et ne donnes aucune note.",
+  "Tu juges dans une autre séance que la production."
+ ],
+ "sortie": [
+  "juges/T-001-1.md"
+ ],
+ "budget_usd": 0.02,
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "grille": [
+  "Critère : erreurs.py définit-il une erreur de code 10 avec un message en français ? (oui/non)",
+  "Critère : licence.py accepte-t-il un licence.json avec titre, motif, source et date, dont le motif est « domaine public » ? (oui/non)",
+  "Critère : licence.py accepte-t-il le motif « licence autorisant l'adaptation : <nom> » ? (oui/non)",
+  "Critère : licence.py refuse-t-il avec le code 10 une licence dont le nom contient « ND » ? (oui/non)",
+  "Critère : licence.py refuse-t-il avec le code 10 un licence.json où un des quatre champs manque ? (oui/non)",
+  "Chaque postcondition du contrat est-elle tenue ? (une ligne par postcondition)",
+  "La sortie respecte-t-elle le format du contrat ?",
+  "La sortie ajoute-t-elle une exigence absente de l'horizon et de ses décisions ? (oui = défaut, R-10)",
+  "La sortie tranche-t-elle une question sur le système au lieu de la renvoyer à l'utilisateur ? (oui = défaut, R-02)",
+  "Qu'est-ce qui manque par rapport au but du contrat ? (liste, vide si rien)"
+ ],
+ "sources": {
+  "id": "scripts/contrat.py",
+  "ticket": "tickets/T-001-1.md",
+  "role": "contrats/T-001-1/equipe.yml",
+  "extraits": "docs/srd/SRD.md",
+  "preconditions": "tickets/T-001-1.md § Périmètre",
+  "postconditions": "protocole/grille-type.md ; backlog/DoD.md (DD-4, DD-5)",
+  "invariants": "protocole/axiomes.md",
+  "fichiers_lecture": "contrats/T-001-1/producteur.md ; tickets/T-001-1.md § Périmètre",
+  "fichiers_ecriture": "backlog/DoD.md (DD-4 : juges/T-xxx.md)",
+  "limites": "protocole/grille-type.md ; contrats/T-001-1/equipe.yml",
+  "sortie": "backlog/DoD.md (DD-4)",
+  "format": "protocole/grille-type.md ; backlog/DoD.md (DD-5)",
+  "outils": "protocole/grille-type.md (lecture seule)",
+  "budget_usd": "sprints/S-01/capacite.json × taille du ticket, plafonné au reste du sprint (0,02 $)",
+  "protocole": "protocole/axiomes.md",
+  "grille": "tickets/T-001-1.md § Critères ; protocole/grille-type.md",
+  "but": "protocole/grille-type.md"
+ },
+ "empreintes": {
+  "ticket": "2e092b333ab3040f10ff1f24b2f5113ab6efe36042a009362c04f56e0c8383ce",
+  "srd": "91a96250b05065b39fd24b677935b28fc772e610c2ef515e62143ede78d79628",
+  "dod": "5fed20616a19b2b2485e443008b4fdedc7984538bd09e0278d9f09462b8e2a69",
+  "protocole": "76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+  "contrat_type": "f43ab4fbf6f3a1171f74c4a1a82e1cc4015b773a8839dc4d53b2008a8c2f3098",
+  "grille_type": "01d06ee66b804d23836c1485e824193ec4d9e0bef2a9e12fc179439e87ee7c4b",
+  "equipe": "c691d5aaa1ae9dff70e7f83eed445c73018cba2f484b69f6f6e7bb8ad5bd4141",
+  "capacite": "bd8fc667d630480d454d8c07e030c0a7b66e5d3c9e56ff772614863f8d38a8c7"
+ }
+}
