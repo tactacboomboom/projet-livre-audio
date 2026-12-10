@@ -85,7 +85,8 @@ def hook_debut(d):
     t = ticket_de(d)
     if not t:
         return 0
-    c = Path(d) / f"contrats/{t}/producteur.md"
+    actif = json.loads((Path(d) / "etat.json").read_text(encoding="utf-8")).get("contrat_actif") or f"contrats/{t}/producteur.json"
+    c = Path(d) / actif.replace(".json", ".md")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": c.read_text(encoding="utf-8")}}, ensure_ascii=False))
     return 0
 

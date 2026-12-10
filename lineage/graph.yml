@@ -20,3 +20,4 @@ contrats/T-001-1/producteur.json: id=T-001-1-producteur parent=T-001-1 provenanc
 contrats/T-001-1/juge.json: id=T-001-1-juge parent=T-001-1 provenance=scripts/contrat.py
 contrats/T-001-1/lu.txt: id=T-001-1-lu parent=T-001-1 provenance=scripts/contrat.py
 tickets/T-001-1/observation.txt: id=T-001-1-observation parent=T-001-1 provenance=scripts/seance.py
+contrats/T-001-1/testeur.json: id=T-001-1-testeur parent=T-001-1 provenance=scripts/contrat.py
