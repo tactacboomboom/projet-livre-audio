@@ -26,3 +26,8 @@
 {"agent": "srd-2", "modele": "sonnet", "cout_usd": 0.3057269, "date": "2026-12-09"}
 {"agent": "audit-opus-2", "modele": "opus", "cout_usd": 0.5180538, "date": "2026-12-09"}
 {"agent": "audit-sonnet-2", "modele": "sonnet", "cout_usd": 0.23880490000000001, "date": "2026-12-09"}
+{"agent": "juge-an-t1-opus", "modele": "opus", "cout_usd": 0.3770178, "date": "2026-12-10"}
+{"agent": "juge-an-t1-sonnet", "modele": "sonnet", "cout_usd": 0.16739880000000001, "date": "2026-12-10"}
+{"agent": "juge-an-t2-opus", "modele": "opus", "cout_usd": 0.24329699999999999, "date": "2026-12-10"}
+{"agent": "juge-an-t2-sonnet", "modele": "sonnet", "cout_usd": 0.11508479999999999, "date": "2026-12-10"}
+{"agent": "controle-deplacement", "modele": "sonnet", "cout_usd": 0.1417502, "date": "2026-12-10"}

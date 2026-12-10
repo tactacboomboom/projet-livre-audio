@@ -1,0 +1,25 @@
+{
+ "id": "C-020-juge-sonnet",
+ "invariants": "R-03, R-04, R-07 ; R-10 : aucune exigence ajoutée",
+ "outils": [],
+ "protocole": "P-001@v1 76e625afd3177d58c2cc02ee36b8abe28119c3cae0a6025c52946b33678a2c21",
+ "ticket": "SaaS v1, étapes 20 et 23 (juge aveugle des epics, relecture des tickets)",
+ "but": "Dire si chaque epic sert le Product Goal et si chaque ticket est testable, à un seul but, dans son epic, sans exigence SRD perdue ni ajout sans parent.",
+ "preconditions": "Product Goal, 3 epics, 10 tickets, lignes PRD et SRD parentes et DoR fournis dans l'entrée ; aucune liste de défauts plantés",
+ "postconditions": "un verdict oui/non par epic et par question de ticket, chaque défaut avec une citation retrouvée mot pour mot dans l'entrée",
+ "format": "JSON {epics, tickets, manques}",
+ "fichiers_lecture": [
+  "backlog/product-goal.md",
+  "backlog/epics/*.md",
+  "backlog/tickets/*.md",
+  "backlog/DoR.md",
+  "docs/prd/PRD.md",
+  "docs/srd/SRD.md"
+ ],
+ "fichiers_ecriture": [
+  "juges/*"
+ ],
+ "limites": "ne propose aucune correction ; ne crée aucune exigence ; ne note pas ; n'ouvre aucun fichier",
+ "sortie": "seances/AN-partie-d-etapes-19-a-23/juges/<nom>/sortie.json (assemblé par le script)",
+ "budget_usd": 1.0
+}

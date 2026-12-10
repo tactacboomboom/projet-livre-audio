@@ -13,3 +13,6 @@ contrats/C-017-audit-opus.json: id=C-017-audit-opus parent=P-002@v1 provenance=c
 contrats/C-017-audit-sonnet.json: id=C-017-audit-sonnet parent=P-002@v1 provenance=claude-seance-AL
 contrats/C-017-audit-opus-2.json: id=C-017-audit-opus-2 parent=P-002@v1 provenance=claude-seance-AL
 contrats/C-017-audit-sonnet-2.json: id=C-017-audit-sonnet-2 parent=P-002@v1 provenance=claude-seance-AL
+contrats/C-020-juge-opus.json: id=C-020-juge-opus parent=P-002@v1 provenance=claude-seance-AN
+contrats/C-020-juge-sonnet.json: id=C-020-juge-sonnet parent=P-002@v1 provenance=claude-seance-AN
+contrats/C-021-controle-deplacement.json: id=C-021-controle-deplacement parent=P-002@v1 provenance=claude-seance-AN
